@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+	font-family: 'Roboto', sans-serif;
+	font-weight: normal;
+}
+
+.parallelogram {
+	overflow: hidden;
+	clip-path: polygon(10% 0, 100% 0, 100% 83%, 90% 100%, 0 100%, 0 17%);
+}
+
+@font-face {
+	font-family: 'Archangelsk';
+	src: url('Archangelsk.eot');
+	src:
+		local('Archangelsk'),
+		url('Archangelsk.eot?#iefix') format('embedded-opentype'),
+		url('Archangelsk.woff') format('woff'),
+		url('Archangelsk.ttf') format('truetype');
+}
+
+.font-arch {
+	font-family: 'Archangelsk';
+	font-size: 62px;
+	font-weight: normal;
+	line-height: 100%;
+}
+
+@media screen and (max-width: 950px) {
+	.font-arch {
+		font-size: 30px !important;
+	}
+}
+
+input {
+	background: none;
+	outline: none;
+}
