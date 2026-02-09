@@ -1,7 +1,37 @@
+<script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+
+const backgrounds = ['bg-back-first', 'bg-back-two', 'bg-back-three']
+
+const currentBgIndex = ref(0)
+
+let intervalId = null
+
+const changeBackground = () => {
+	currentBgIndex.value = (currentBgIndex.value + 1) % backgrounds.length
+}
+
+onMounted(() => {
+	intervalId = setInterval(changeBackground, 30000)
+})
+
+onUnmounted(() => {
+	if (intervalId) {
+		clearInterval(intervalId)
+	}
+})
+
+const currentBackground = computed(() => backgrounds[currentBgIndex.value])
+</script>
+
 <template>
 	<div>
 		<div
-			class="first-page bg-back-first bg-center h-[1000px] w-[100%] flex flex-col items-center bg-no-repeat bg-cover px-[20px] sm-max:h-[713px]"
+			:class="[
+				'first-page',
+				currentBackground,
+				'bg-center h-[1000px] w-[100%] flex flex-col items-center bg-no-repeat bg-cover px-[20px] sm-max:h-[713px] transition-all duration-1000 ease-in-out'
+			]"
 		>
 			<!-- Header -->
 			<div class="grid justify-center">
